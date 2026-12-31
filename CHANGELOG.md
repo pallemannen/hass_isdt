@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- README: Installation with the Marketplace, which replaces HACS from Home Assistant 2026.11.
+
 ## [0.4.0] - 2026-11-14
 
 ### Added
