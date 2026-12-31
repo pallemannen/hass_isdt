@@ -1,6 +1,6 @@
 # ISDT Charger for Home Assistant
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?category=Integration&repository=hass_isdt&owner=pallemannen)
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=pallemannen&repository=hass_isdt&category=integration)
 
 Monitors an ISDT battery charger, slot by slot. Developed with the ISDT N24 (24 slots, NiMH and NiCd, AA and AAA); other ISDT chargers that [isdttool](https://github.com/pallemannen/isdttool) supports may work too.
 
@@ -57,7 +57,7 @@ The slot number, verdict, capacity and so on are in the event's attributes. Use 
 
 [![Open your Home Assistant instance and show the blueprint import dialog with a specific blueprint pre-filled.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fpallemannen%2Fhass_isdt%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fcharger_event.yaml)
 
-Blueprints don't come with the integration through HACS; import it with the button, or from `https://github.com/pallemannen/hass_isdt/blob/main/blueprints/automation/charger_event.yaml`.
+Blueprints don't come with the integration through the Marketplace; import it with the button, or from `https://github.com/pallemannen/hass_isdt/blob/main/blueprints/automation/charger_event.yaml`.
 
 ### Verdict
 
@@ -94,11 +94,15 @@ The bridge serves one client at a time, and a new client replaces the current on
 
 ### 2. The integration
 
-Add this repository to HACS as a custom repository (category: integration), install **ISDT Charger**, and restart Home Assistant. Then go to **Settings → Devices & services → Add integration → ISDT Charger**, and enter the host and port of the bridge.
+In Home Assistant, go to **Settings → Marketplace** and select **Add from link** in the upper-right corner. Enter `https://github.com/pallemannen/hass_isdt` and select **Add**. (This needs a GitHub account connected to the Marketplace, see [Custom repositories](https://www.home-assistant.io/integrations/marketplace/#custom-repositories).) Open **ISDT Charger** in the list, install it, and restart Home Assistant. Then go to **Settings → Devices & services → Add integration → ISDT Charger**, and enter the host and port of the bridge.
 
 Options: the poll interval (default 30 seconds), and the internal resistance from which a cell counts as worn. If the charger moves to another machine, use **Reconfigure** to change the address; the entities stay.
 
 If the bridge can't be reached, the integration retries after 30 seconds, 1 minute, 2 minutes, and then every 5 minutes.
+
+### Home Assistant before 2026.11
+
+The Marketplace came with Home Assistant 2026.11, where it replaces HACS. On an older version, install this with [HACS](https://www.hacs.xyz/) instead.
 
 ## Related projects
 
